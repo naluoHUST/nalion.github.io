@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Nam N. Luong</title>
-<meta name="description" content="Nam N. Luong. Truyền thông quang không dây, optical OFDM, O-ISAC.">
+<meta name="description" content="Nam N. Luong. Optical wireless communications, optical OFDM, O-ISAC.">
 <meta property="og:title" content="Nam N. Luong">
-<meta property="og:description" content="Nam N. Luong. Truyền thông quang không dây, optical OFDM, O-ISAC.">
+<meta property="og:description" content="Nam N. Luong. Optical wireless communications, optical OFDM, O-ISAC.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2305070d'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' transform='rotate(-24 16 16)' fill='none' stroke='%23a9c4ff' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='4.4' fill='%23ffb37a'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..600;1,400&display=swap">
@@ -82,32 +82,32 @@ textarea{min-height:110px;resize:vertical}textarea.big{min-height:min(46vh,420px
 </style>
 </head>
 <body>
-<!-- Trang tự lưu chính nó: khi chủ trang bấm Lưu, script #app dựng lại toàn bộ HTML
-     (head, #css, #shell, #data, #app) và publish. Nội dung nằm trong JSON #data.
-     Khi sửa trang: giữ nguyên JSON #data của bản đang chạy, các vùng có data-fill để trống. -->
+<!-- This page saves itself: when the owner presses Save, script #app rebuilds the whole HTML
+     (head, #css, #shell, #data, #app) and publishes it. Content lives in the #data JSON.
+     When changing the page: keep the live #data JSON, and leave data-fill areas empty. -->
 <div id="shell">
 <canvas id="sky" aria-hidden="true"></canvas>
 <div id="main">
-<nav aria-label="Các phần"><div class="in"><a href="#top">Nam N. Luong</a><a href="#nghien-cuu" data-nav="research">Nghiên cứu</a><a href="#giai-thuong" data-nav="award">Giải thưởng</a><a href="#anh" data-nav="photo">Nhiếp ảnh</a><a href="#blog" data-nav="post">Blog</a></div></nav>
+<nav aria-label="Sections"><div class="in"><a href="#top">Nam N. Luong</a><a href="#publications" data-nav="research">Research</a><a href="#awards" data-nav="award">Awards</a><a href="#photography" data-nav="photo">Photography</a><a href="#blog" data-nav="post">Blog</a></div></nav>
 <header class="hero"><div class="in"><div class="who"><div id="profile" data-fill></div><div id="social" data-fill></div>
-<div class="tools ed"><button data-add="social">Thêm mạng xã hội</button><button data-edit="profile">Sửa giới thiệu</button></div></div></div></header>
-<section class="band" id="nghien-cuu" data-col="research"><div class="in split"><div class="head"><h2>Nghiên cứu</h2><button class="ed" data-add="research">Thêm nghiên cứu</button></div><div id="research" data-fill></div></div></section>
-<section class="band" id="giai-thuong" data-col="award"><div class="in split"><div class="head"><h2>Giải thưởng</h2><button class="ed" data-add="award">Thêm giải thưởng</button></div><div id="award" data-fill></div></div></section>
-<section class="band" id="anh" data-col="photo"><div class="in wide"><div class="head"><h2>Nhiếp ảnh</h2><button class="ed" data-add="photo">Thêm ảnh</button></div><div id="albums" data-fill></div><div id="photo" data-fill></div></div></section>
-<section class="band" id="blog" data-col="post"><div class="in split"><div class="head"><h2>Blog</h2><button class="ed" data-add="post">Viết bài mới</button></div><div id="post" data-fill></div></div></section>
+<div class="tools ed"><button data-add="social">Add link</button><button data-edit="profile">Edit profile</button></div></div></div></header>
+<section class="band" id="publications" data-col="research"><div class="in split"><div class="head"><h2>Research</h2><button class="ed" data-add="research">Add publication</button></div><div id="research" data-fill></div></div></section>
+<section class="band" id="awards" data-col="award"><div class="in split"><div class="head"><h2>Awards</h2><button class="ed" data-add="award">Add award</button></div><div id="award" data-fill></div></div></section>
+<section class="band" id="photography" data-col="photo"><div class="in wide"><div class="head"><h2>Photography</h2><button class="ed" data-add="photo">Add photos</button></div><div id="albums" data-fill></div><div id="photo" data-fill></div></div></section>
+<section class="band" id="blog" data-col="post"><div class="in split"><div class="head"><h2>Blog</h2><button class="ed" data-add="post">New post</button></div><div id="post" data-fill></div></div></section>
 </div>
 <article id="reader" data-fill hidden></article>
-<footer class="band" style="padding-block:0 110px"><div class="in"><span id="foot" data-fill></span><span><a href="#sua">Quản lý</a> &nbsp; <a href="#top">Lên đầu trang</a></span></div></footer>
-<div id="bar" hidden><small id="blanks" hidden></small><span style="display:flex;gap:10px"><button id="toggle">Chỉnh sửa trang</button><button class="ghost ed" id="logout" style="background:#0c1019">Đăng xuất</button></span></div>
+<footer class="band" style="padding-block:0 110px"><div class="in"><span id="foot" data-fill></span><span><a href="#manage">Manage</a> &nbsp; <a href="#top">Back to top</a></span></div></footer>
+<div id="bar" hidden><small id="blanks" hidden></small><span style="display:flex;gap:10px"><button id="toggle">Edit page</button><button class="ghost ed" id="logout" style="background:#0c1019">Sign out</button></span></div>
 <div id="toast" role="status" hidden></div>
 <dialog id="dlg" data-fill></dialog>
-<dialog id="box" aria-label="Xem ảnh"><img id="big" alt=""><div><p id="bigcap"></p><button class="ghost" id="prev">Ảnh trước</button><button class="ghost" id="next">Ảnh sau</button><button id="shut">Đóng</button></div></dialog>
+<dialog id="box" aria-label="Photo viewer"><img id="big" alt=""><div><p id="bigcap"></p><button class="ghost" id="prev">Previous</button><button class="ghost" id="next">Next</button><button id="shut">Close</button></div></dialog>
 </div>
-<script type="application/json" id="data">{"profile": {"name": "Nam N. Luong", "role": "Trợ lý nghiên cứu, Đại học Shizuoka, Nhật Bản", "bio": "Truyền thông quang không dây, optical OFDM, tích hợp cảm biến và truyền thông quang (O-ISAC).\nTốt nghiệp Đại học Bách khoa Hà Nội, ngành Điện tử Viễn thông, 2021–2025.", "avatar": ""}, "social": [{"id": "scholar", "label": "Google Scholar", "url": "https://scholar.google.com/citations?user=MS7aTr4AAAAJ&hl=vi"}, {"id": "rg", "label": "ResearchGate", "url": "https://www.researchgate.net/profile/Nam-N-Luong-2/research"}, {"id": "ig", "label": "Instagram", "url": "https://www.instagram.com/na_li_on/"}], "research": [{"id": "vae-ofdm", "title": "High Performance Signal Design for Optical OFDM Systems Using Variational Autoencoder", "authors": "Nam N. Luong, Chuyen T. Nguyen, Thanh V. Pham", "venue": "IEEE Transactions on Vehicular Technology, vol. 75, no. 8, pp. 18673–18678", "year": "2026", "url": "https://arxiv.org/abs/2505.07362", "note": ""}, {"id": "noma-oisac", "title": "Performance Analysis of NOMA-Assisted Optical OFDM ISAC Systems with Clipping Distortion", "authors": "Nam N. Luong, Chuyen T. Nguyen, Thanh V. Pham", "venue": "IEEE Wireless Communications and Networking Conference (WCNC), Kuala Lumpur, Malaysia", "year": "2026", "url": "https://arxiv.org/abs/2511.02282", "note": ""}], "award": [], "photo": [], "post": []}</script>
+<script type="application/json" id="data">{"profile": {"name": "Nam N. Luong", "role": "Research Assistant, Shizuoka University, Japan", "bio": "Optical wireless communications, optical OFDM, optical integrated sensing and communications (O-ISAC).\nElectronics and Telecommunications, Hanoi University of Science and Technology, 2021–2025.", "avatar": ""}, "social": [{"id": "scholar", "label": "Google Scholar", "url": "https://scholar.google.com/citations?user=MS7aTr4AAAAJ&hl=en"}, {"id": "rg", "label": "ResearchGate", "url": "https://www.researchgate.net/profile/Nam-N-Luong-2/research"}, {"id": "ig", "label": "Instagram", "url": "https://www.instagram.com/na_li_on/"}], "research": [{"id": "vae-ofdm", "title": "High Performance Signal Design for Optical OFDM Systems Using Variational Autoencoder", "authors": "Nam N. Luong, Chuyen T. Nguyen, Thanh V. Pham", "venue": "IEEE Transactions on Vehicular Technology, vol. 75, no. 8, pp. 18673–18678", "year": "2026", "url": "https://ieeexplore.ieee.org/document/11449459", "note": ""}, {"id": "noma-oisac", "title": "Performance Analysis of NOMA-Assisted Optical OFDM ISAC Systems with Clipping Distortion", "authors": "Nam N. Luong, Chuyen T. Nguyen, Thanh V. Pham", "venue": "IEEE Wireless Communications and Networking Conference (WCNC), Kuala Lumpur, Malaysia", "year": "2026", "url": "https://ieeexplore.ieee.org/document/11555373", "note": ""}], "award": [], "photo": [], "post": []}</script>
 <script id="app">
 {
 const $ = i => document.getElementById(i);
-// Chụp khung trang trước khi vẽ nội dung, để dựng lại khi lưu
+// Capture the page shell before rendering, to rebuild it on save
 const SHELL = $('shell').innerHTML, CSS = $('css').textContent, APP = $('app').textContent, TITLE = document.title;
 const DESC = document.querySelector('meta[name="description"]').content, ICON = document.querySelector('link[rel=icon]').getAttribute('href');
 const FONT = document.querySelector('link[rel=stylesheet]').getAttribute('href');
@@ -115,27 +115,27 @@ let D = JSON.parse($('data').textContent);
 let art = null, assets = null, album = '', shown = [], at = 0, busy = false;
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const fresh = new Map(), blob = id => fresh.get(id) || 'anh/' + encodeURIComponent(id) + '.jpg';
+const fresh = new Map(), blob = id => fresh.get(id) || 'photos/' + encodeURIComponent(id) + '.jpg';
 const href = u => {
   u = String(u || '').trim();
   if (/^[^\s@\/:]+@[^\s@\/]+\.[^\s@\/]+$/.test(u)) return 'mailto:' + u;
   return /^https:\/\/[^\s]+$/.test(u) ? u : '';
 };
 const fixUrl = u => { u = u.trim(); if (!u || href(u)) return u; u = u.replace(/^http:\/\//i, 'https://'); return /^https:/i.test(u) ? u : 'https://' + u; };
-const day = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? `${+m[3]}/${+m[2]}/${m[1]}` : s || ''; };
+const day = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? `${+m[3]} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m[2] - 1]} ${m[1]}` : s || ''; };
 const today = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 const sess = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch { return null; } };
 let tt; const toast = m => { $('toast').textContent = m; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 5000); };
 
-// ---- Chữ trong bài blog: vài ký hiệu đơn giản ----
+// ---- Light markup for blog posts ----
 const inline = s => esc(s)
   .replace(/\[([^\]]+)\]\((https:[^\s)]+)\)/g, '<a href="$2">$1</a>')
   .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>');
 const md = t => String(t || '').replace(/\r/g, '').split(/\n\s*\n/).filter(b => b.trim()).map(b => {
   b = b.trim(); let m;
-  if (m = /^!\[([^\]]*)\]\(anh:([\w.-]+)\)$/.exec(b)) return `<figure><img src="${blob(m[2])}" alt="${esc(m[1])}" loading="lazy">${m[1] ? `<figcaption>${esc(m[1])}</figcaption>` : ''}</figure>`;
+  if (m = /^!\[([^\]]*)\]\(photo:([\w.-]+)\)$/.exec(b)) return `<figure><img src="${blob(m[2])}" alt="${esc(m[1])}" loading="lazy">${m[1] ? `<figcaption>${esc(m[1])}</figcaption>` : ''}</figure>`;
   if (m = /^#+ (.+)$/.exec(b)) return `<h3>${inline(m[1])}</h3>`;
   const L = b.split('\n');
   if (L.every(l => /^- /.test(l))) return '<ul>' + L.map(l => `<li>${inline(l.slice(2))}</li>`).join('') + '</ul>';
@@ -144,44 +144,44 @@ const md = t => String(t || '').replace(/\r/g, '').split(/\n\s*\n/).filter(b => 
 }).join('');
 const plain = t => String(t || '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/^[#>-]+ /gm, '').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
 
-// ---- Vẽ nội dung ----
-const tools = (c, x, move) => `<div class="tools ed"><button data-edit="${c}" data-id="${esc(x.id)}">Sửa</button>${move ? `<button data-move="${c}" data-id="${esc(x.id)}">Đưa lên trước</button>` : ''}<button data-del="${c}" data-id="${esc(x.id)}">Xóa</button></div>`;
+// ---- Rendering ----
+const tools = (c, x, move) => `<div class="tools ed"><button data-edit="${c}" data-id="${esc(x.id)}">Edit</button>${move ? `<button data-move="${c}" data-id="${esc(x.id)}">Move up</button>` : ''}<button data-del="${c}" data-id="${esc(x.id)}">Delete</button></div>`;
 const none = (a, b) => `<p class="empty">${a}<span class="ed"> ${b}</span></p>`;
 const by = (a, k) => [...a].sort((x, y) => String(y[k] || '').localeCompare(String(x[k] || '')));
-const link = u => { const h = href(u); return h ? `<a class="go" href="${esc(h)}">${/^https:\/\/(www\.)?arxiv\.org\//.test(h) ? 'arXiv' : /^https:\/\/(dx\.)?doi\.org\//.test(h) ? 'DOI' : 'Xem liên kết'}</a>` : ''; };
+const link = u => { const h = href(u); return h ? `<a class="go" href="${esc(h)}">${/^https:\/\/ieeexplore\.ieee\.org\//.test(h) ? 'IEEE Xplore' : /^https:\/\/(www\.)?arxiv\.org\//.test(h) ? 'arXiv' : /^https:\/\/(dx\.)?doi\.org\//.test(h) ? 'DOI' : 'View'}</a>` : ''; };
 
 function render() {
   const p = D.profile;
-  $('profile').innerHTML = (p.avatar ? `<img src="${blob(p.avatar)}" alt="Ảnh của ${esc(p.name)}">` : '') + `<h1>${esc(p.name)}</h1><p class="role">${esc(p.role)}</p><p class="bio">${esc(p.bio).replace(/\n/g, '<br>')}</p>`;
+  $('profile').innerHTML = (p.avatar ? `<img src="${blob(p.avatar)}" alt="Photo of ${esc(p.name)}">` : '') + `<h1>${esc(p.name)}</h1><p class="role">${esc(p.role)}</p><p class="bio">${esc(p.bio).replace(/\n/g, '<br>')}</p>`;
   $('social').innerHTML = D.social.map(s => { const h = href(s.url), mail = h.startsWith('mailto:'); return `<div><a class="btn" href="${esc(h)}">${esc(mail ? s.url : s.label)}</a>${tools('social', s, 1)}</div>`; }).join('');
   $('research').innerHTML = by(D.research, 'year').map(r => {
     let au = esc(r.authors); if (p.name) au = au.replace(esc(p.name), `<mark>${esc(p.name)}</mark>`);
     return `<article class="row"><div class="yr">${esc(r.year)}</div><div><h3>${esc(r.title)}</h3><p>${au}</p>${r.venue ? `<p class="venue">${esc(r.venue)}</p>` : ''}${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}${link(r.url)}${tools('research', r)}</div></article>`;
-  }).join('') || none('Chưa có mục nào.', 'Phần này đang ẩn với khách.');
-  $('award').innerHTML = by(D.award, 'year').map(r => `<article class="row"><div class="yr">${esc(r.year)}</div><div><h3>${esc(r.title)}</h3>${r.org ? `<p class="venue">${esc(r.org)}</p>` : ''}${r.note ? `<p>${esc(r.note)}</p>` : ''}${link(r.url)}${tools('award', r)}</div></article>`).join('') || none('Chưa có mục nào.', 'Phần này đang ẩn với khách.');
+  }).join('') || none('Nothing here yet.', 'Visitors don’t see this section.');
+  $('award').innerHTML = by(D.award, 'year').map(r => `<article class="row"><div class="yr">${esc(r.year)}</div><div><h3>${esc(r.title)}</h3>${r.org ? `<p class="venue">${esc(r.org)}</p>` : ''}${r.note ? `<p>${esc(r.note)}</p>` : ''}${link(r.url)}${tools('award', r)}</div></article>`).join('') || none('Nothing here yet.', 'Visitors don’t see this section.');
   photos();
-  $('post').innerHTML = by(D.post, 'date').map(b => { const t = plain(b.body); return `<article class="row"><time>${esc(day(b.date))}</time><div><h3><a href="#bai-${esc(b.id)}">${esc(b.title)}</a></h3><p>${esc(t.length > 220 ? t.slice(0, 220).replace(/\s\S*$/, '') + '…' : t)}</p>${tools('post', b)}</div></article>`; }).join('') || none('Chưa có bài nào.', 'Phần này đang ẩn với khách.');
+  $('post').innerHTML = by(D.post, 'date').map(b => { const t = plain(b.body); return `<article class="row"><time>${esc(day(b.date))}</time><div><h3><a href="#post-${esc(b.id)}">${esc(b.title)}</a></h3><p>${esc(t.length > 220 ? t.slice(0, 220).replace(/\s\S*$/, '') + '…' : t)}</p>${tools('post', b)}</div></article>`; }).join('') || none('No posts yet.', 'Visitors don’t see this section.');
   let hid = 0; for (const c of ['research', 'award', 'photo', 'post']) { const e = !D[c].length; hid += e; document.querySelector(`[data-col=${c}]`).classList.toggle('blank', e); document.querySelector(`[data-nav=${c}]`).classList.toggle('blank', e); }
-  $('blanks').hidden = !hid; $('blanks').textContent = hid + ' phần chưa có nội dung đang ẩn với khách';
+  $('blanks').hidden = !hid; $('blanks').textContent = hid + (hid === 1 ? ' empty section is' : ' empty sections are') + ' hidden from visitors';
   $('foot').textContent = p.name; route();
 }
 function photos() {
   const names = [...new Set(D.photo.map(x => x.album).filter(Boolean))];
   if (!names.includes(album)) album = '';
-  $('albums').innerHTML = names.length > 1 || (names.length && D.photo.some(x => !x.album)) ? ['', ...names].map(n => `<button data-album="${esc(n)}" aria-pressed="${n === album}">${esc(n || 'Tất cả')}</button>`).join('') : '';
+  $('albums').innerHTML = names.length > 1 || (names.length && D.photo.some(x => !x.album)) ? ['', ...names].map(n => `<button data-album="${esc(n)}" aria-pressed="${n === album}">${esc(n || 'All')}</button>`).join('') : '';
   shown = D.photo.filter(x => !album || x.album === album);
   $('photo').classList.toggle('none', !shown.length);
-  $('photo').innerHTML = shown.map((x, i) => { const r = Math.min(3, Math.max(.4, x.w / x.h || 1.5)); return `<figure style="flex:${(r * 10).toFixed(2)} 1 ${Math.round(r * 250)}px"><button class="open" data-open="${i}" style="aspect-ratio:${r.toFixed(3)}" aria-label="Xem ảnh ${esc(x.caption || i + 1)}"><img src="${blob(x.thumb || x.img)}" alt="${esc(x.caption)}" loading="lazy"></button>${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ''}${tools('photo', x, 1)}</figure>`; }).join('')
-    || none('Chưa có ảnh nào.', 'Phần này đang ẩn với khách.');
+  $('photo').innerHTML = shown.map((x, i) => { const r = Math.min(3, Math.max(.4, x.w / x.h || 1.5)); return `<figure style="flex:${(r * 10).toFixed(2)} 1 ${Math.round(r * 250)}px"><button class="open" data-open="${i}" style="aspect-ratio:${r.toFixed(3)}" aria-label="View photo ${esc(x.caption || i + 1)}"><img src="${blob(x.thumb || x.img)}" alt="${esc(x.caption)}" loading="lazy"></button>${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ''}${tools('photo', x, 1)}</figure>`; }).join('')
+    || none('No photos yet.', 'Visitors don’t see this section.');
 }
 function route() {
-  const id = location.hash.startsWith('#bai-') ? location.hash.slice(5) : '', b = id && D.post.find(x => x.id === id);
+  const id = location.hash.startsWith('#post-') ? location.hash.slice(6) : '', b = id && D.post.find(x => x.id === id);
   document.body.classList.toggle('read', !!b); $('reader').hidden = !b;
-  if (b) { $('reader').innerHTML = `<a href="#blog">Về danh sách bài</a><h1>${esc(b.title)}</h1><time>${esc(day(b.date))}</time><div class="txt">${md(b.body)}</div>${tools('post', b)}`; scrollTo(0, 0); }
+  if (b) { $('reader').innerHTML = `<a href="#blog">All posts</a><h1>${esc(b.title)}</h1><time>${esc(day(b.date))}</time><div class="txt">${md(b.body)}</div>${tools('post', b)}`; scrollTo(0, 0); }
 }
 addEventListener('hashchange', () => { route(); if (!document.body.classList.contains('read')) $(location.hash.slice(1))?.scrollIntoView(); });
 
-// ---- Xem ảnh lớn ----
+// ---- Photo viewer ----
 function show(i) {
   at = (i + shown.length) % shown.length; const x = shown[at];
   $('big').src = blob(x.img); $('big').alt = x.caption || '';
@@ -191,38 +191,38 @@ function show(i) {
 $('prev').onclick = () => show(at - 1); $('next').onclick = () => show(at + 1); $('shut').onclick = () => $('box').close();
 $('box').onkeydown = e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
 
-// ---- Lưu: dựng lại cả trang với dữ liệu mới rồi publish ----
-const build = d => '<!DOCTYPE html>\n<html lang="vi">\n<head>\n<meta charset="utf-8">\n<title>' + esc(TITLE) + '</title>\n<meta name="description" content="' + esc(DESC) + '">\n<meta property="og:title" content="' + esc(TITLE) + '">\n<meta property="og:description" content="' + esc(DESC) + '">\n<link rel="icon" href="' + esc(ICON) + '">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="stylesheet" href="' + esc(FONT) + '">\n<style id="css">' + CSS + '</style>\n</head>\n<body>\n<!-- Trang tự lưu chính nó: script #app dựng lại HTML từ #css, #shell, #data, #app rồi publish. Nội dung nằm trong JSON #data; khi sửa trang phải giữ JSON của bản đang chạy. -->\n<div id="shell">' + SHELL + '</div>\n<script type="application/json" id="data">' + JSON.stringify(d).replace(/</g, '\\u003c') + '<\/script>\n<script id="app">' + APP + '<\/script>\n</body>\n</html>\n';
-const WHY = { conflict: 'Trang vừa được sửa ở nơi khác. Hãy tải lại trang rồi bấm Lưu lại, chữ bạn gõ vẫn được giữ.', not_writer: 'Khóa này không có quyền ghi vào kho. Hãy tạo lại khóa với quyền Contents: Read and write.', not_granted: 'Khóa đã hết hạn hoặc không đúng. Bấm Đăng xuất rồi nhập khóa mới.', too_large: 'Trang đã quá lớn, không lưu được.', rate_limited: 'Bạn lưu hơi nhanh. Chờ khoảng một phút rồi bấm Lưu lại.' };
+// ---- Saving: rebuild the page with the new data, then publish ----
+const build = d => '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>' + esc(TITLE) + '</title>\n<meta name="description" content="' + esc(DESC) + '">\n<meta property="og:title" content="' + esc(TITLE) + '">\n<meta property="og:description" content="' + esc(DESC) + '">\n<link rel="icon" href="' + esc(ICON) + '">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="stylesheet" href="' + esc(FONT) + '">\n<style id="css">' + CSS + '</style>\n</head>\n<body>\n<!-- This page saves itself: script #app rebuilds the HTML from #css, #shell, #data and #app, then publishes it. Content lives in the #data JSON; keep the live JSON when changing the page. -->\n<div id="shell">' + SHELL + '</div>\n<script type="application/json" id="data">' + JSON.stringify(d).replace(/</g, '\\u003c') + '<\/script>\n<script id="app">' + APP + '<\/script>\n</body>\n</html>\n';
+const WHY = { conflict: 'This page was just changed somewhere else. Reload it and save again; what you typed is kept.', not_writer: 'This token can’t write to the repository. Create one with Contents: Read and write.', not_granted: 'The token is wrong or has expired. Sign out, then enter a new one.', too_large: 'The page is too large to save.', rate_limited: 'Too many saves in a row. Wait a minute, then save again.' };
 async function save(change, key) {
   const next = structuredClone(D); change(next);
   sess('edit', '1'); sess('y', String(scrollY)); 
   const draft = key && store(key); if (key) store(key, null);
   try { await art.publish(build(next)); }
-  catch (e) { if (key && draft) store(key, draft); throw new Error(WHY[e?.code] || 'Chưa lưu được. Kiểm tra mạng rồi bấm Lưu lại.'); }
-  D = next; render(); toast('Đã lưu. Khách sẽ thấy sau vài phút.');
+  catch (e) { if (key && draft) store(key, draft); throw new Error(WHY[e?.code] || 'Not saved. Check your connection, then save again.'); }
+  D = next; render(); toast('Saved. Visitors will see it in a few minutes.');
 }
 async function shrink(file, max) {
-  let bm; try { bm = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch { throw new Error(`Không đọc được “${file.name}”. Hãy đổi ảnh sang JPEG hoặc PNG.`); }
+  let bm; try { bm = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch { throw new Error(`Can’t read “${file.name}”. Convert it to JPEG or PNG.`); }
   const k = Math.min(1, max / Math.max(bm.width, bm.height)), c = document.createElement('canvas');
   c.width = Math.max(1, Math.round(bm.width * k)); c.height = Math.max(1, Math.round(bm.height * k));
   const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(bm, 0, 0, c.width, c.height); bm.close();
   const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .87)); return { b, w: c.width, h: c.height };
 }
 async function put(file, max) {
-  if (!assets) throw new Error('Hãy đăng nhập để tải ảnh lên.');
+  if (!assets) throw new Error('Sign in to upload photos.');
   const s = await shrink(file, max);
-  try { return { id: (await assets.upload(s.b)).id, w: s.w, h: s.h }; } catch (e) { throw new Error('Không tải lên được: ' + (e?.message || 'lỗi mạng')); }
+  try { return { id: (await assets.upload(s.b)).id, w: s.w, h: s.h }; } catch (e) { throw new Error('Upload failed: ' + (e?.message || 'network error')); }
 }
 
-// ---- Biểu mẫu ----
+// ---- Forms ----
 const F = {
-  profile: ['giới thiệu', [['name', 'Tên', '', 1], ['role', 'Công việc hoặc nơi học tập'], ['bio', 'Vài dòng giới thiệu', 'area'], ['avatar', 'Ảnh đại diện', 'pic']]],
-  social: ['mạng xã hội', [['label', 'Tên mạng', 'list', 1], ['url', 'Đường dẫn hoặc địa chỉ email', '', 1]]],
-  research: ['nghiên cứu', [['title', 'Tên bài', '', 1], ['authors', 'Tác giả'], ['venue', 'Nơi đăng'], ['year', 'Năm', 'num', 1], ['url', 'Đường dẫn'], ['note', 'Mô tả ngắn', 'area']]],
-  award: ['giải thưởng', [['title', 'Tên giải', '', 1], ['org', 'Đơn vị trao'], ['year', 'Năm', 'num', 1], ['url', 'Đường dẫn'], ['note', 'Ghi chú', 'area']]],
-  photo: ['ảnh', [['files', 'Chọn ảnh', 'files', 1], ['caption', 'Chú thích'], ['album', 'Album', 'albums'], ['place', 'Nơi chụp'], ['date', 'Ngày chụp', 'date']]],
-  post: ['bài viết', [['title', 'Tiêu đề', '', 1], ['date', 'Ngày', 'date'], ['body', 'Nội dung', 'big', 1]]]
+  profile: ['profile', [['name', 'Name', '', 1], ['role', 'Position or affiliation'], ['bio', 'Short bio', 'area'], ['avatar', 'Profile photo', 'pic']]],
+  social: ['link', [['label', 'Site name', 'list', 1], ['url', 'Link or email address', '', 1]]],
+  research: ['publication', [['title', 'Title', '', 1], ['authors', 'Authors'], ['venue', 'Venue'], ['year', 'Year', 'num', 1], ['url', 'Link'], ['note', 'Short description', 'area']]],
+  award: ['award', [['title', 'Award name', '', 1], ['org', 'Awarded by'], ['year', 'Year', 'num', 1], ['url', 'Link'], ['note', 'Note', 'area']]],
+  photo: ['photo', [['files', 'Choose photos', 'files', 1], ['caption', 'Caption'], ['album', 'Album', 'albums'], ['place', 'Location'], ['date', 'Date taken', 'date']]],
+  post: ['post', [['title', 'Title', '', 1], ['date', 'Date', 'date'], ['body', 'Text', 'big', 1]]]
 };
 const NETS = ['Email', 'Facebook', 'Instagram', 'LinkedIn', 'GitHub', 'Google Scholar', 'ORCID', 'ResearchGate', 'X', 'Threads', 'TikTok', 'YouTube', 'Flickr'];
 function form(col, id) {
@@ -231,24 +231,24 @@ function form(col, id) {
   const key = 'nhap-' + col + '-' + (id || 'moi'); let dr = null; try { dr = JSON.parse(store(key)); } catch {}
   const val = k => dr?.[k] ?? old?.[k] ?? (k === 'date' && col === 'post' ? today() : '');
   const use = fields.filter(f => f[2] !== 'files' || !old);
-  $('dlg').innerHTML = `<form novalidate><h2>${old ? 'Sửa' : 'Thêm'} ${name}</h2>${dr ? '<p class="hint">Đang tiếp tục bản viết dở trên máy này. <button type="button" class="ghost" id="fresh">Bỏ bản viết dở</button></p>' : ''}` + use.map(([k, l, t, req]) => {
+  $('dlg').innerHTML = `<form novalidate><h2>${old ? 'Edit' : 'Add'} ${name}</h2>${dr ? '<p class="hint">Continuing your unsaved draft from this device. <button type="button" class="ghost" id="fresh">Discard draft</button></p>' : ''}` + use.map(([k, l, t, req]) => {
     const a = `id="f-${k}" name="${k}"`, v = esc(val(k));
     const i = t === 'area' ? `<textarea ${a}>${v}</textarea>` : t === 'big' ? `<textarea ${a} class="big">${v}</textarea>`
       : t === 'files' ? `<input ${a} type="file" accept="image/*" multiple>` : t === 'pic' ? `<input ${a} type="file" accept="image/*">`
       : `<input ${a} value="${v}" ${t === 'num' ? 'inputmode="numeric" maxlength="4"' : t === 'date' ? 'type="date"' : t === 'list' ? 'list="nets"' : t === 'albums' ? 'list="albs"' : ''}>`;
-    return `<label for="f-${k}"><span>${l}${req ? '' : ' <small>không bắt buộc</small>'}</span>${i}</label>` + (t === 'files' ? '<p class="hint">Chọn được nhiều ảnh. Thông tin bên dưới áp dụng cho tất cả, sau đó sửa riêng từng ảnh được. Ảnh được thu về tối đa 2400 px và bỏ dữ liệu vị trí GPS.</p>' : t === 'big' ? '<p class="hint">Cách một dòng trống để sang đoạn. **đậm**, *nghiêng*, # tiêu đề nhỏ, > trích dẫn, - danh sách, [chữ](https://…) để gắn link.</p><div><input type="file" accept="image/*" id="ins" hidden><button type="button" class="ghost" id="insb">Chèn ảnh vào bài</button></div>' : t === 'pic' && old?.avatar ? '<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="f-noavatar" style="width:22px;min-height:22px">Bỏ ảnh đại diện hiện tại</label>' : '');
-  }).join('') + `<datalist id="nets">${NETS.map(n => `<option value="${n}">`).join('')}</datalist><datalist id="albs">${[...new Set(D.photo.map(x => x.album).filter(Boolean))].map(n => `<option value="${esc(n)}">`).join('')}</datalist><p class="err" role="alert"></p><div class="acts"><button id="ok">Lưu</button><button type="button" class="ghost" id="cancel">Đóng</button></div></form>`;
+    return `<label for="f-${k}"><span>${l}${req ? '' : ' <small>optional</small>'}</span>${i}</label>` + (t === 'files' ? '<p class="hint">Choose one or more. The details below apply to all of them, and you can edit each photo later. Photos are resized to at most 2400 px and GPS location is removed.</p>' : t === 'big' ? '<p class="hint">Leave a blank line between paragraphs. **bold**, *italic*, # subheading, > quote, - list, [text](https://…) for a link.</p><div><input type="file" accept="image/*" id="ins" hidden><button type="button" class="ghost" id="insb">Insert photo</button></div>' : t === 'pic' && old?.avatar ? '<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="f-noavatar" style="width:22px;min-height:22px">Remove current profile photo</label>' : '');
+  }).join('') + `<datalist id="nets">${NETS.map(n => `<option value="${n}">`).join('')}</datalist><datalist id="albs">${[...new Set(D.photo.map(x => x.album).filter(Boolean))].map(n => `<option value="${esc(n)}">`).join('')}</datalist><p class="err" role="alert"></p><div class="acts"><button id="ok">Save</button><button type="button" class="ghost" id="cancel">Close</button></div></form>`;
   const fm = $('dlg').querySelector('form'), err = fm.querySelector('.err');
   const keep = () => store(key, JSON.stringify(Object.fromEntries(use.filter(f => !['files', 'pic'].includes(f[2])).map(f => [f[0], $('f-' + f[0]).value]))));
-  const lock = (on, m) => { busy = on; $('ok').disabled = on; $('ok').textContent = on ? m || 'Đang lưu…' : 'Lưu'; };
+  const lock = (on, m) => { busy = on; $('ok').disabled = on; $('ok').textContent = on ? m || 'Saving…' : 'Save'; };
   fm.oninput = e => { if (e.target.type !== 'file' && e.target.type !== 'checkbox') keep(); };
   $('cancel').onclick = () => $('dlg').close();
   if ($('fresh')) $('fresh').onclick = () => { store(key, null); form(col, id); };
   if ($('insb')) {
     $('insb').onclick = () => $('ins').click();
     $('ins').onchange = async () => {
-      const f = $('ins').files[0]; if (!f) return; err.textContent = ''; lock(true, 'Đang tải ảnh…');
-      try { const r = await put(f, 1800), ta = $('f-body'); ta.setRangeText(`\n\n![](anh:${r.id})\n\n`, ta.selectionStart, ta.selectionEnd, 'end'); keep(); toast('Đã chèn ảnh. Viết chú thích vào giữa hai dấu [ ].'); } catch (e) { err.textContent = e.message; }
+      const f = $('ins').files[0]; if (!f) return; err.textContent = ''; lock(true, 'Uploading photo…');
+      try { const r = await put(f, 1800), ta = $('f-body'); ta.setRangeText(`\n\n![](photo:${r.id})\n\n`, ta.selectionStart, ta.selectionEnd, 'end'); keep(); toast('Photo inserted. Type its caption between the [ ] brackets.'); } catch (e) { err.textContent = e.message; }
       $('ins').value = ''; lock(false);
     };
   }
@@ -257,9 +257,9 @@ function form(col, id) {
     const o = {};
     for (const [k, l, t, req] of use) {
       const el = $('f-' + k); if (t !== 'pic' && t !== 'files') o[k] = el.value.trim();
-      if (req && !(t === 'files' ? el.files.length : o[k])) { err.textContent = `Hãy điền “${l}”.`; el.focus(); return; }
-      if (t === 'num' && !/^\d{4}$/.test(o[k])) { err.textContent = 'Năm cần đủ 4 chữ số, ví dụ 2026.'; el.focus(); return; }
-      if (k === 'url' && o.url) { o.url = fixUrl(o.url); if (!href(o.url)) { err.textContent = 'Đường dẫn chưa đúng.'; el.focus(); return; } }
+      if (req && !(t === 'files' ? el.files.length : o[k])) { err.textContent = `Fill in “${l}”.`; el.focus(); return; }
+      if (t === 'num' && !/^\d{4}$/.test(o[k])) { err.textContent = 'Enter a four-digit year, such as 2026.'; el.focus(); return; }
+      if (k === 'url' && o.url) { o.url = fixUrl(o.url); if (!href(o.url)) { err.textContent = 'This link isn’t valid.'; el.focus(); return; } }
     }
     lock(true);
     try {
@@ -268,7 +268,7 @@ function form(col, id) {
         await save(d => Object.assign(d.profile, o), key);
       } else if (col === 'photo' && !old) {
         const fs = [...$('f-files').files], add = [];
-        for (const [i, f] of fs.entries()) { lock(true, `Đang tải ảnh ${i + 1}/${fs.length}…`); const L = await put(f, 2400), S = await put(f, 900); add.push({ id: uid(), ...o, img: L.id, thumb: S.id, w: L.w, h: L.h }); }
+        for (const [i, f] of fs.entries()) { lock(true, `Uploading photo ${i + 1}/${fs.length}…`); const L = await put(f, 2400), S = await put(f, 900); add.push({ id: uid(), ...o, img: L.id, thumb: S.id, w: L.w, h: L.h }); }
         lock(true); await save(d => d.photo.unshift(...add), key);
       } else await save(d => { if (old) Object.assign(d[col].find(x => x.id === id), o); else d[col][col === 'social' ? 'push' : 'unshift']({ id: uid(), ...o }); }, key);
       $('dlg').close();
@@ -279,11 +279,11 @@ function form(col, id) {
 }
 function del(col, id) {
   const x = D[col].find(y => y.id === id); if (!x || !art) return;
-  $('dlg').innerHTML = `<form><h2>Xóa ${F[col][0]}?</h2><p>${esc(x.title || x.label || x.caption || 'Mục này')} sẽ biến mất khỏi trang.</p><p class="err" role="alert"></p><div class="acts"><button id="ok">Xóa</button><button type="button" class="ghost" id="cancel">Giữ lại</button></div></form>`;
+  $('dlg').innerHTML = `<form><h2>Delete ${F[col][0]}?</h2><p>${esc(x.title || x.label || x.caption || 'This item')} will be removed from the page.</p><p class="err" role="alert"></p><div class="acts"><button id="ok">Delete</button><button type="button" class="ghost" id="cancel">Keep</button></div></form>`;
   $('cancel').onclick = () => $('dlg').close();
   $('dlg').querySelector('form').onsubmit = async e => {
     e.preventDefault(); $('ok').disabled = true;
-    try { await save(d => { d[col] = d[col].filter(y => y.id !== id); }); if (col === 'photo') for (const a of [x.img, x.thumb]) assets?.delete(a).catch(() => {}); if (location.hash === '#bai-' + id) location.hash = '#blog'; $('dlg').close(); }
+    try { await save(d => { d[col] = d[col].filter(y => y.id !== id); }); if (col === 'photo') for (const a of [x.img, x.thumb]) assets?.delete(a).catch(() => {}); if (location.hash === '#post-' + id) location.hash = '#blog'; $('dlg').close(); }
     catch (z) { $('dlg').querySelector('.err').textContent = z.message; $('ok').disabled = false; }
   };
   if (!$('dlg').open) $('dlg').showModal();
@@ -302,10 +302,10 @@ document.addEventListener('click', async e => {
     busy = false; b.disabled = false;
   }
 });
-const mode = on => { document.body.classList.toggle('edit', on); $('toggle').textContent = on ? 'Xong, xem như khách' : 'Chỉnh sửa trang'; sess('edit', on ? '1' : null); };
+const mode = on => { document.body.classList.toggle('edit', on); $('toggle').textContent = on ? 'Done, view as visitor' : 'Edit page'; sess('edit', on ? '1' : null); };
 $('toggle').onclick = () => mode(!document.body.classList.contains('edit'));
 
-// ---- Bầu trời: thiên hà xoắn ốc và sao nền; con trỏ là một thấu kính hấp dẫn ----
+// ---- Sky: spiral galaxy and background stars; the cursor is a gravitational lens ----
 {
   const cv = $('sky'), g = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion: reduce)');
   const TINT = ['#9dbcff', '#d5e1ff', '#ffffff', '#ffe2bd', '#ffb37a'], TAU = Math.PI * 2;
@@ -325,7 +325,7 @@ $('toggle').onclick = () => mode(!document.body.classList.contains('edit'));
     }).sort((p, q) => p.c - q.c);
     field = Array.from({ length: Math.min(520, Math.round(W * H / 3200)) }, () => ({ x: rnd(), y: rnd(), d: .03 + rnd() * .16, c: Math.floor(rnd() * 5), s: .5 + Math.pow(rnd(), 7) * 1.7, o: .25 + .6 * rnd() })).sort((p, q) => p.c - q.c);
   }
-  // Một hạt qua thấu kính điểm: r' = (r + căn(r² + 4E²)) / 2, ảnh bị kéo dài theo phương tiếp tuyến
+  // A particle through a point lens: r' = (r + sqrt(r² + 4E²)) / 2, stretched tangentially
   let E = 0;
   function dot(x, y, s, o) {
     if (o < .02) return;
@@ -366,7 +366,7 @@ $('toggle').onclick = () => mode(!document.body.classList.contains('edit'));
   let last = 0; addEventListener('resize', () => { if (innerWidth !== last || Math.abs(innerHeight - H) > 140) { last = innerWidth; size(); } wake(); }); last = innerWidth;
   addEventListener('scroll', wake, { passive: true }); document.addEventListener('visibilitychange', wake); calm.addEventListener('change', wake);
   size(); wake();
-  // Vệt sáng trong từng dòng và nút hơi hút theo chuột
+  // Row spotlight and magnetic buttons
   let pull = null;
   document.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
@@ -377,13 +377,13 @@ $('toggle').onclick = () => mode(!document.body.classList.contains('edit'));
 }
 
 render();
-// ---- Đăng nhập và lưu qua GitHub: mỗi lần Lưu là một commit gồm index.html và ảnh mới ----
+// ---- Sign-in and saving through GitHub: each save is one commit with index.html and new photos ----
 const host = /^([\w-]+)\.github\.io$/i.exec(location.hostname), seg = location.pathname.split('/').filter(x => x && !/\.html$/.test(x))[0];
 const guess = host ? host[1] + '/' + (seg || location.hostname) : '';
 const gh = { repo: store('repo') || guess, key: store('khoa'), head: '', branch: '' };
 async function api(path, method = 'GET', body) {
-  let x; try { x = await fetch('https://api.github.com/repos/' + gh.repo + path, { method, cache: 'no-store', headers: { Authorization: 'Bearer ' + gh.key, Accept: 'application/vnd.github+json' }, body: body && JSON.stringify(body) }); } catch { throw { code: 'net', message: 'lỗi mạng' }; }
-  if (!x.ok) throw { status: x.status, message: 'GitHub trả lỗi ' + x.status, code: x.status === 401 ? 'not_granted' : x.status === 403 || x.status === 404 ? 'not_writer' : x.status === 429 ? 'rate_limited' : 'net' };
+  let x; try { x = await fetch('https://api.github.com/repos/' + gh.repo + path, { method, cache: 'no-store', headers: { Authorization: 'Bearer ' + gh.key, Accept: 'application/vnd.github+json' }, body: body && JSON.stringify(body) }); } catch { throw { code: 'net', message: 'network error' }; }
+  if (!x.ok) throw { status: x.status, message: 'GitHub returned error ' + x.status, code: x.status === 401 ? 'not_granted' : x.status === 403 || x.status === 404 ? 'not_writer' : x.status === 429 ? 'rate_limited' : 'net' };
   return x.status === 204 ? null : x.json();
 }
 const b64 = async b => { const u = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b); }); return u.slice(u.indexOf(',') + 1); };
@@ -400,21 +400,21 @@ const file = (path, sha) => ({ path, mode: '100644', type: 'blob', sha });
 const hub = {
   async publish(html) {
     const page = await api('/git/blobs', 'POST', { content: html, encoding: 'utf-8' }), none = await api('/git/blobs', 'POST', { content: '', encoding: 'utf-8' }), w = waiting();
-    const v = await commit([file('index.html', page.sha), file('.nojekyll', none.sha), ...Object.entries(w).filter(([id]) => html.includes(id)).map(([id, sha]) => file('anh/' + id + '.jpg', sha))], 'Cập nhật trang');
+    const v = await commit([file('index.html', page.sha), file('.nojekyll', none.sha), ...Object.entries(w).filter(([id]) => html.includes(id)).map(([id, sha]) => file('photos/' + id + '.jpg', sha))], 'Update page');
     store('anh-cho', null); return { version: v };
   },
   async upload(b) {
     const r = await api('/git/blobs', 'POST', { content: await b64(b), encoding: 'base64' }), id = uid(), w = waiting();
     w[id] = r.sha; store('anh-cho', JSON.stringify(w)); fresh.set(id, URL.createObjectURL(b)); return { id };
   },
-  async delete(id) { const p = 'anh/' + id + '.jpg'; if (D.post.some(x => String(x.body).includes(id))) return; await commit([{ path: p, mode: '100644', type: 'blob', sha: null }], 'Xóa ảnh'); }
+  async delete(id) { const p = 'photos/' + id + '.jpg'; if (D.post.some(x => String(x.body).includes(id))) return; await commit([{ path: p, mode: '100644', type: 'blob', sha: null }], 'Delete photo'); }
 };
-// Ảnh vừa lưu có thể chưa lên trang: lấy tạm bản gốc trong kho
-document.addEventListener('error', e => { const i = e.target; if (i.tagName === 'IMG' && gh.repo && gh.branch && !i.dataset.raw && /\/anh\/[\w-]+\.jpg$/.test(i.src)) { i.dataset.raw = 1; i.src = 'https://raw.githubusercontent.com/' + gh.repo + '/' + gh.branch + '/anh/' + i.src.split('/').pop(); } }, true);
+// A photo just saved may not be deployed yet: load it from the repository
+document.addEventListener('error', e => { const i = e.target; if (i.tagName === 'IMG' && gh.repo && gh.branch && !i.dataset.raw && /\/photos\/[\w-]+\.jpg$/.test(i.src)) { i.dataset.raw = 1; i.src = 'https://raw.githubusercontent.com/' + gh.repo + '/' + gh.branch + '/photos/' + i.src.split('/').pop(); } }, true);
 async function enter() {
   gh.branch = (await api('')).default_branch;
   gh.head = (await api('/git/ref/heads/' + gh.branch)).object.sha;
-  // Bản trong kho luôn mới nhất, còn trang đang mở có thể chậm vài phút
+  // The repository copy is always current; the open page can lag by minutes
   const src = text((await api('/git/blobs/' + (await api('/contents/index.html?ref=' + gh.head)).sha)).content), m = /<script type="application\/json" id="data">([\s\S]*?)<\/script>/.exec(src);
   if (m) D = JSON.parse(m[1]);
   art = assets = hub; render(); $('bar').hidden = false;
@@ -423,20 +423,20 @@ async function enter() {
 function login() {
   history.replaceState(null, '', location.pathname);
   if (art) { mode(true); scrollTo(0, 0); return; }
-  $('dlg').innerHTML = `<form><h2>Đăng nhập quản lý</h2><p class="hint">Dán khóa truy cập GitHub (fine-grained token) chỉ cấp cho kho của trang này, với quyền Contents: Read and write. Khóa được lưu trong trình duyệt trên máy này, nên đừng đăng nhập ở máy dùng chung.</p>${guess ? '' : `<label for="g-repo">Kho GitHub<input id="g-repo" placeholder="ten/ten.github.io" value="${esc(gh.repo)}"></label>`}<label for="g-key">Khóa truy cập<input id="g-key" type="password" autocomplete="off"></label><p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Tạo khóa trên GitHub</a></p><p class="err" role="alert"></p><div class="acts"><button id="ok">Đăng nhập</button><button type="button" class="ghost" id="cancel">Đóng</button></div></form>`;
+  $('dlg').innerHTML = `<form><h2>Sign in to manage</h2><p class="hint">Paste a GitHub fine-grained token limited to this site’s repository, with Contents: Read and write. It is stored in this browser, so don’t sign in on a shared computer.</p>${guess ? '' : `<label for="g-repo">GitHub repository<input id="g-repo" placeholder="name/name.github.io" value="${esc(gh.repo)}"></label>`}<label for="g-key">Access token<input id="g-key" type="password" autocomplete="off"></label><p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token on GitHub</a></p><p class="err" role="alert"></p><div class="acts"><button id="ok">Sign in</button><button type="button" class="ghost" id="cancel">Close</button></div></form>`;
   $('cancel').onclick = () => $('dlg').close();
   $('dlg').querySelector('form').onsubmit = async e => {
     e.preventDefault(); const err = $('dlg').querySelector('.err'); err.textContent = ''; $('ok').disabled = true;
     gh.key = $('g-key').value.trim(); if ($('g-repo')) gh.repo = $('g-repo').value.trim();
-    try { if (!/^[\w.-]+\/[\w.-]+$/.test(gh.repo)) throw { message: 'Tên kho cần có dạng ten/ten.github.io.' }; sess('edit', '1'); await enter(); store('khoa', gh.key); store('repo', gh.repo === guess ? null : gh.repo); $('dlg').close(); }
-    catch (x) { sess('edit', null); err.textContent = x.status === 401 ? 'Khóa không đúng hoặc đã hết hạn.' : x.status === 404 ? 'Không tìm thấy kho ' + gh.repo + ', hoặc khóa chưa được cấp cho kho này.' : 'Chưa đăng nhập được: ' + (x.message || 'lỗi mạng'); $('ok').disabled = false; }
+    try { if (!/^[\w.-]+\/[\w.-]+$/.test(gh.repo)) throw { message: 'The repository should look like name/name.github.io.' }; sess('edit', '1'); await enter(); store('khoa', gh.key); store('repo', gh.repo === guess ? null : gh.repo); $('dlg').close(); }
+    catch (x) { sess('edit', null); err.textContent = x.status === 401 ? 'The token is wrong or has expired.' : x.status === 404 ? 'Repository ' + gh.repo + ' not found, or the token has no access to it.' : 'Couldn’t sign in: ' + (x.message || 'network error'); $('ok').disabled = false; }
   };
   $('dlg').showModal();
 }
 $('logout').onclick = () => { store('khoa', null); sess('edit', null); location.reload(); };
-addEventListener('hashchange', () => { if (location.hash === '#sua') login(); });
-if (gh.key && gh.repo) enter().catch(x => { if (x.status === 401) { store('khoa', null); toast('Khóa GitHub đã hết hạn. Hãy đăng nhập lại.'); } else toast('Chưa kết nối được GitHub: ' + x.message); }).then(() => { if (location.hash === '#sua') login(); });
-else if (location.hash === '#sua') login();
+addEventListener('hashchange', () => { if (location.hash === '#manage') login(); });
+if (gh.key && gh.repo) enter().catch(x => { if (x.status === 401) { store('khoa', null); toast('Your GitHub token has expired. Sign in again.'); } else toast('Couldn’t reach GitHub: ' + x.message); }).then(() => { if (location.hash === '#manage') login(); });
+else if (location.hash === '#manage') login();
 }
 </script>
 </body>
